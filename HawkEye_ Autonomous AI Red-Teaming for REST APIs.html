@@ -1,0 +1,274 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>HawkEye: Autonomous AI Red-Teaming for REST APIs</title>
+<meta name="claude:search" content="Marketing website for HawkEye, an autonomous AI red-teaming agent that audits REST APIs for OWASP API Security risks. Visitors watch an animated agent terminal, run a simulated audit in a sandbox, and read a sample report. Dark tactical cybersecurity look with cyan and violet accents. Similar to a security product landing page.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="dark">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600&family=Space+Grotesk:wght@500;700&family=Inter:wght@400;500&display=swap">
+<style>
+:root{--bg:#07090F;--bg2:#0B0F19;--line:rgba(255,255,255,.09);--glass:rgba(255,255,255,.035);--tx:#E6EAF2;--mut:#8C96AB;--cy:#00F0FF;--vi:#A855F7;--red:#FF2E54;--amb:#FFB020;--em:#10B981;
+--sans:Inter,system-ui,-apple-system,"Segoe UI",sans-serif;--head:"Space Grotesk",Inter,system-ui,sans-serif;--mono:"JetBrains Mono","Fira Code",ui-monospace,Menlo,Consolas,monospace;
+color-scheme:dark;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+html{scroll-padding-top:calc(72px + env(safe-area-inset-top,0px));scroll-behavior:smooth}
+*,*::before,*::after{box-sizing:inherit}
+body{margin:0;background:var(--bg);color:var(--tx);font:400 16px/1.6 var(--sans);
+background-image:radial-gradient(ellipse 70% 40% at 80% 0,rgba(168,85,247,.14),transparent 70%),radial-gradient(ellipse 60% 40% at 10% 10%,rgba(0,240,255,.09),transparent 70%),linear-gradient(rgba(255,255,255,.028) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.028) 1px,transparent 1px);
+background-size:auto,auto,44px 44px,44px 44px}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);background:var(--bg);z-index:10}
+a{color:inherit;text-decoration:none}
+:focus-visible{outline:2px solid var(--cy);outline-offset:3px;border-radius:4px}
+.wrap{max-width:1160px;margin:0 auto;padding:0 20px}
+h1,h2,h3{font-family:var(--head);line-height:1.1;margin:0;letter-spacing:-.02em}
+h2{font-size:clamp(28px,4vw,42px);margin-bottom:14px}
+.mono{font-family:var(--mono)}
+section{padding:88px 0}
+.lead{color:var(--mut);max-width:62ch;margin:0 0 40px}
+/* nav */
+header{position:sticky;top:env(safe-area-inset-top,0px);z-index:20;background:rgba(7,9,15,.78);backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
+.nav{display:flex;align-items:center;gap:28px;height:64px}
+.brand{display:flex;align-items:center;gap:10px;font:700 20px var(--head)}
+.brand svg{width:26px;height:26px}
+.dot{width:8px;height:8px;border-radius:50%;background:var(--em);box-shadow:0 0 0 0 rgba(16,185,129,.6);animation:pulse 2s infinite}
+@keyframes pulse{70%{box-shadow:0 0 0 9px rgba(16,185,129,0)}100%{box-shadow:0 0 0 0 rgba(16,185,129,0)}}
+nav{display:flex;gap:22px;margin-left:auto;color:var(--mut);font-size:14px}
+nav a:hover{color:var(--tx)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:11px 20px;border-radius:8px;font:500 14px var(--sans);border:1px solid var(--line);background:var(--glass);color:var(--tx);cursor:pointer;transition:box-shadow .25s,border-color .25s,transform .15s}
+.btn:hover{border-color:var(--cy);box-shadow:0 0 18px rgba(0,240,255,.25)}
+.btn:active{transform:translateY(1px)}
+.btn.pri{background:var(--cy);color:#001418;border-color:var(--cy);font-weight:600}
+.btn.pri:hover{box-shadow:0 0 28px rgba(0,240,255,.6),0 0 60px rgba(0,240,255,.25)}
+@media(max-width:860px){nav{display:none}.nav .btn{margin-left:auto;padding:9px 14px}}
+/* hero */
+.hero{padding:72px 0 56px}
+.hgrid{display:grid;grid-template-columns:1.05fr 1fr;gap:48px;align-items:center}
+@media(max-width:960px){.hgrid{grid-template-columns:1fr}}
+.badge{display:inline-flex;align-items:center;gap:10px;padding:6px 12px;border:1px solid rgba(0,240,255,.35);border-radius:999px;font:600 11px var(--mono);letter-spacing:.06em;color:var(--cy);background:rgba(0,240,255,.06);margin-bottom:22px}
+h1{font-size:clamp(38px,6vw,68px);margin-bottom:20px}
+h1 em{font-style:normal;background:linear-gradient(90deg,var(--cy),var(--vi));-webkit-background-clip:text;background-clip:text;color:transparent}
+.sub{color:var(--mut);font-size:18px;max-width:54ch;margin:0 0 30px}
+.cta{display:flex;flex-wrap:wrap;gap:12px}
+.stats{display:flex;gap:32px;margin-top:38px;flex-wrap:wrap}
+.stats b{display:block;font:700 26px var(--head)}
+.stats span{color:var(--mut);font-size:13px}
+/* terminal */
+.term{border:1px solid var(--line);border-radius:12px;background:rgba(5,7,12,.85);backdrop-filter:blur(10px);overflow:hidden;box-shadow:0 20px 80px rgba(0,240,255,.07)}
+.tbar{display:flex;align-items:center;gap:7px;padding:10px 14px;border-bottom:1px solid var(--line);font:12px var(--mono);color:var(--mut)}
+.tbar i{width:10px;height:10px;border-radius:50%;background:#2a3142}
+.tbar .live{margin-left:auto;display:flex;align-items:center;gap:7px;color:var(--em)}
+.tbody{font:12.5px/1.65 var(--mono);padding:16px;height:340px;overflow:hidden;white-space:pre-wrap;word-break:break-word}
+.tbody .l{display:block}
+.d{color:var(--mut)}.th{color:var(--vi)}.ac{color:var(--cy)}.ok{color:var(--em)}.wn{color:var(--amb)}.bd{color:var(--red)}
+.caret::after{content:"▋";color:var(--cy);animation:blink 1s steps(1) infinite}
+@keyframes blink{50%{opacity:0}}
+/* cards */
+.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+@media(max-width:900px){.grid3{grid-template-columns:1fr}}
+.card{border:1px solid var(--line);background:var(--glass);backdrop-filter:blur(10px);border-radius:12px;padding:26px}
+.card h3{font-size:20px;margin:14px 0 8px}
+.card p{margin:0;color:var(--mut);font-size:15px}
+.tag{font:600 11px var(--mono);padding:3px 8px;border-radius:5px;border:1px solid}
+.t-r{color:var(--red);border-color:rgba(255,46,84,.4);background:rgba(255,46,84,.08)}
+.t-a{color:var(--amb);border-color:rgba(255,176,32,.4);background:rgba(255,176,32,.08)}
+.t-e{color:var(--em);border-color:rgba(16,185,129,.4);background:rgba(16,185,129,.08)}
+.t-c{color:var(--cy);border-color:rgba(0,240,255,.4);background:rgba(0,240,255,.08)}
+.t-v{color:var(--vi);border-color:rgba(168,85,247,.4);background:rgba(168,85,247,.08)}
+.card ul{margin:14px 0 0;padding:0;list-style:none;font:12.5px/1.9 var(--mono);color:var(--mut)}
+.card li::before{content:"› ";color:var(--cy)}
+/* sandbox */
+.sbx{display:grid;grid-template-columns:320px 1fr;gap:18px}
+@media(max-width:900px){.sbx{grid-template-columns:1fr}}
+label{display:block;font:500 13px var(--sans);color:var(--mut);margin:0 0 6px}
+input,select{width:100%;padding:11px 12px;border-radius:8px;border:1px solid var(--line);background:rgba(0,0,0,.35);color:var(--tx);font:13px var(--mono);margin-bottom:16px}
+input:focus,select:focus{outline:2px solid var(--cy);border-color:transparent}
+.note{font-size:12.5px;color:var(--mut);margin-top:14px}
+.chips{display:flex;flex-wrap:wrap;gap:8px;padding:12px 16px;border-top:1px solid var(--line);min-height:52px;align-items:center}
+/* steps */
+.steps{display:grid;grid-template-columns:repeat(4,1fr);gap:18px;counter-reset:s}
+@media(max-width:900px){.steps{grid-template-columns:1fr 1fr}}@media(max-width:560px){.steps{grid-template-columns:1fr}}
+.step{border-top:2px solid var(--cy);padding-top:16px}
+.step:nth-child(2){border-color:var(--vi)}.step:nth-child(3){border-color:var(--amb)}.step:nth-child(4){border-color:var(--em)}
+.step h3{font-size:19px;margin-bottom:8px}.step p{margin:0;color:var(--mut);font-size:14.5px}
+/* report */
+.rep{border:1px solid var(--line);border-radius:12px;background:var(--bg2);overflow:hidden}
+.rhead{padding:22px 26px;border-bottom:1px solid var(--line);display:flex;flex-wrap:wrap;gap:16px;justify-content:space-between;align-items:center}
+.rhead .mono{font-size:13px;color:var(--mut)}
+.find{padding:22px 26px;border-bottom:1px solid var(--line)}
+.find:last-child{border:0}
+.find h3{font-size:18px;margin:10px 0 6px}.find p{margin:0 0 12px;color:var(--mut);font-size:14.5px}
+pre{margin:0;padding:14px;border-radius:8px;background:rgba(0,0,0,.45);border:1px solid var(--line);font:12px/1.7 var(--mono);overflow-x:auto;color:#cfe}
+.cp{float:right;margin:-2px 0 0 8px;font:11px var(--mono);padding:4px 9px;border-radius:5px;border:1px solid var(--line);background:var(--glass);color:var(--mut);cursor:pointer}
+.cp:hover{color:var(--cy);border-color:var(--cy)}
+footer{border-top:1px solid var(--line);padding:36px 0;color:var(--mut);font-size:13px}
+footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<header><div class="wrap nav">
+  <a class="brand" href="#top" aria-label="HawkEye home"><svg viewBox="0 0 32 32" fill="none" stroke="#00F0FF" stroke-width="2"><circle cx="16" cy="16" r="13"/><circle cx="16" cy="16" r="7" stroke="#A855F7"/><path d="M16 3v6M16 23v6M3 16h6M23 16h6"/><circle cx="16" cy="16" r="2" fill="#00F0FF"/></svg>HawkEye<span class="dot" title="Agent online"></span></a>
+  <nav><a href="#capabilities">Capabilities</a><a href="#demo">Live Demo</a><a href="#how">How It Works</a><a href="#report">Sample Report</a><a href="https://github.com" rel="noopener">GitHub</a></nav>
+  <a class="btn pri" href="#demo">Launch Audit Sandbox</a>
+</div></header>
+
+<main id="top">
+<section class="hero"><div class="wrap hgrid">
+  <div>
+    <div class="badge"><span class="dot"></span>AUTONOMOUS AI RED-TEAMING AGENT • OWASP API SECURITY</div>
+    <h1>Audit every REST API <em>without the noise.</em></h1>
+    <p class="sub">HawkEye reasons like a pentester. It hammers rate limits with concurrent bursts, spoofs client-IP headers to find trust bugs, and flags weak security headers. Every finding ships with evidence and a cURL repro.</p>
+    <div class="cta"><a class="btn pri" href="#demo">Run Simulated Scan</a><a class="btn" href="#capabilities">View Audit Modules</a></div>
+    <div class="stats"><div><b class="mono">3</b><span>OWASP-mapped modules</span></div><div><b class="mono">0</b><span>unproven findings</span></div><div><b class="mono">&lt;90s</b><span>typical audit</span></div></div>
+  </div>
+  <div class="term" role="img" aria-label="Animated HawkEye agent trace"><div class="tbar"><i></i><i></i><i></i><span>hawkeye · agent trace</span><span class="live"><span class="dot"></span>AGENT ONLINE</span></div><div class="tbody caret" id="heroTerm"></div></div>
+</div></section>
+
+<section id="capabilities"><div class="wrap">
+  <h2>Three audit modules, one agent</h2>
+  <p class="lead">Each module maps to a real OWASP API risk. The agent only records a finding when a probe result backs it up.</p>
+  <div class="grid3">
+    <div class="card"><span class="tag t-r">API4:2023</span><h3>Unrestricted Resource Consumption</h3><p>Fires concurrent bursts and measures the 2xx vs 429 split. Checks that every 429 carries a valid Retry-After.</p><ul><li>burst_probe</li><li>429 adherence</li><li>latency under load</li></ul></div>
+    <div class="card"><span class="tag t-v">Spoofing</span><h3>Client-IP header bypass</h3><p>Mutates X-Forwarded-For, X-Real-IP and Client-IP to see whether the server trusts them for access control or rate-limit buckets.</p><ul><li>header_fuzz_probe</li><li>status diffing</li><li>body reflection</li></ul></div>
+    <div class="card"><span class="tag t-a">Misconfig</span><h3>Security headers and leakage</h3><p>Flags missing HSTS, CSP and nosniff, plus Server or X-Powered-By banners that reveal your stack.</p><ul><li>analyze_security_headers</li><li>version disclosure</li><li>cache policy</li></ul></div>
+  </div>
+</div></section>
+
+<section id="demo"><div class="wrap">
+  <h2>Audit sandbox</h2>
+  <p class="lead">Watch the agent work through a scan. This demo is a scripted simulation and sends no real traffic. The real CLI only runs against APIs you are authorized to test.</p>
+  <div class="sbx">
+    <div class="card">
+      <label for="url">Target URL</label><input id="url" value="https://api.acme.io/v1/users" spellcheck="false" autocomplete="off">
+      <label for="bs">Burst size</label><select id="bs"><option>30</option><option selected>60</option><option>120</option></select>
+      <label for="sc">Simulated target profile</label><select id="sc"><option value="weak">Weakly configured API</option><option value="hard">Hardened API</option></select>
+      <button class="btn pri" id="run" style="width:100%">Run Simulated Scan</button>
+      <p class="note">CLI equivalent:<br><span class="mono">hawkeye audit &lt;url&gt; --burst-size 60</span></p>
+    </div>
+    <div class="term"><div class="tbar"><i></i><i></i><i></i><span id="sbTitle">sandbox · idle</span></div><div class="tbody" id="sbTerm" aria-live="polite"><span class="d">Press “Run Simulated Scan” to start the agent.</span></div><div class="chips" id="chips"></div></div>
+  </div>
+</div></section>
+
+<section id="how"><div class="wrap">
+  <h2>How it works</h2>
+  <p class="lead">A plain ReAct loop over OpenAI-compatible tool calling. No heavyweight framework sits between the model and the probes.</p>
+  <div class="steps">
+    <div class="step"><h3>Thought</h3><p>The model forms a hypothesis, such as “this endpoint may not throttle.”</p></div>
+    <div class="step"><h3>Action</h3><p>It calls one probe: http_probe, burst_probe or header_fuzz_probe.</p></div>
+    <div class="step"><h3>Observation</h3><p>Real status codes, latency and headers return to the model. It adapts instead of guessing.</p></div>
+    <div class="step"><h3>Report</h3><p>Evidence-backed findings are sorted Critical to Info as Markdown with cURL repros.</p></div>
+  </div>
+</div></section>
+
+<section id="report"><div class="wrap">
+  <h2>Sample report</h2>
+  <p class="lead">An excerpt of what HawkEye writes at the end of a run.</p>
+  <div class="rep">
+    <div class="rhead"><div><b style="font:700 18px var(--head)">HawkEye API Security Audit</b><div class="mono">target: https://api.acme.io/v1/users</div></div>
+      <div style="display:flex;gap:8px;flex-wrap:wrap"><span class="tag t-r">Critical 1</span><span class="tag t-r">High 1</span><span class="tag t-a">Medium 2</span><span class="tag t-c">Low 1</span><span class="tag t-e">Info 1</span></div></div>
+    <div class="find"><span class="tag t-r">Critical</span><h3>No rate limiting on authenticated endpoint</h3><p>60 concurrent requests returned 60 × 200 with zero 429 responses. API4:2023 Unrestricted Resource Consumption.</p>
+<pre><button class="cp" data-c="1">copy</button>curl -i -X GET \
+  -H "Authorization: Bearer $TOKEN" \
+  "https://api.acme.io/v1/users"   # repeat ×60 in parallel</pre></div>
+    <div class="find"><span class="tag t-r">High</span><h3>X-Forwarded-For trusted for access control</h3><p>Baseline returned 401. Adding a loopback address flipped the response to 200.</p>
+<pre><button class="cp" data-c="1">copy</button>curl -i -H "X-Forwarded-For: 127.0.0.1" \
+  "https://api.acme.io/v1/users"</pre></div>
+    <div class="find"><span class="tag t-a">Medium</span><h3>HSTS missing; Retry-After absent on 429</h3><p>Strict-Transport-Security was not returned. Throttled responses gave clients no retry guidance.</p></div>
+    <div class="find"><span class="tag t-e">Info</span><h3>Server banner discloses version</h3><p class="mono" style="font-size:13px">Server: nginx/1.18.0</p></div>
+  </div>
+</div></section>
+</main>
+
+<footer><div class="wrap"><span>© HawkEye. Test only systems you own or are authorized to assess.</span><span class="mono">v1.0.0</span></div></footer>
+
+<script>
+(function(){
+  var RM=window.matchMedia&&matchMedia("(prefers-reduced-motion: reduce)").matches;
+  var sleep=function(ms){return new Promise(function(r){setTimeout(r,ms)})};
+  function line(el,cls,txt){var s=document.createElement("span");s.className="l "+cls;s.textContent=txt;el.appendChild(s);el.scrollTop=el.scrollHeight;return s}
+  async function typeLine(el,cls,txt,speed){
+    var s=line(el,cls,"");
+    if(RM){s.textContent=txt;return}
+    for(var i=0;i<txt.length;i+=2){s.textContent=txt.slice(0,i+2);await sleep(speed)}
+    s.textContent=txt;
+  }
+  var HERO=[["d","$ hawkeye audit https://api.acme.io/v1/users --burst-size 60"],
+  ["th","[THOUGHT] Baseline first, then test rate limits."],
+  ["ac","[ACTION] http_probe GET /v1/users"],
+  ["ok","[OBS] 200 OK · 42.7 ms · Server: nginx/1.18.0"],
+  ["ac","[ACTION] burst_probe count=60 concurrency=15"],
+  ["bd","[OBS] 60 × 2xx · 0 × 429 · no throttling observed"],
+  ["ac","[ACTION] header_fuzz_probe X-Forwarded-For"],
+  ["wn","[OBS] baseline 401 → 127.0.0.1 gives 200"],
+  ["bd","[FINDING] Critical · No rate limiting"],
+  ["bd","[FINDING] High · IP-header access bypass"],
+  ["ok","[DONE] 2 findings · report.md written"]];
+  async function heroLoop(){
+    var el=document.getElementById("heroTerm");
+    while(true){
+      el.innerHTML="";
+      for(var i=0;i<HERO.length;i++){await typeLine(el,HERO[i][0],HERO[i][1],14);await sleep(RM?0:420)}
+      if(RM)return;
+      await sleep(3200);
+    }
+  }
+  heroLoop();
+
+  function script(url,n,hard){
+    if(!hard)return [
+      ["d","$ hawkeye audit "+url+" --burst-size "+n],
+      ["th","[THOUGHT] Need a baseline before load testing."],
+      ["ac","[ACTION] http_probe GET "+url],
+      ["ok","[OBS] 200 OK · 38.2 ms · X-Powered-By: Express"],
+      ["ac","[ACTION] analyze_security_headers"],
+      ["wn","[OBS] missing: Strict-Transport-Security, Content-Security-Policy"],
+      ["ac","[ACTION] burst_probe count="+n+" concurrency=15"],
+      ["bd","[OBS] "+n+" × 2xx · 0 × 429 · avg 41 ms"],
+      ["ac","[ACTION] header_fuzz_probe X-Real-IP"],
+      ["wn","[OBS] 10.0.0.1 → 200, baseline 403"],
+      ["done","weak"]];
+    return [
+      ["d","$ hawkeye audit "+url+" --burst-size "+n],
+      ["th","[THOUGHT] Baseline first."],
+      ["ac","[ACTION] http_probe GET "+url],
+      ["ok","[OBS] 200 OK · 51.0 ms · no version banners"],
+      ["ac","[ACTION] analyze_security_headers"],
+      ["ok","[OBS] HSTS, CSP, nosniff, Referrer-Policy present"],
+      ["ac","[ACTION] burst_probe count="+n+" concurrency=15"],
+      ["ok","[OBS] 20 × 2xx · "+(n-20)+" × 429 · Retry-After: 30 on all"],
+      ["ac","[ACTION] header_fuzz_probe X-Forwarded-For"],
+      ["ok","[OBS] 8 variants · no status or body change"],
+      ["done","hard"]];
+  }
+  var busy=false;
+  document.getElementById("run").addEventListener("click",async function(){
+    if(busy)return; busy=true;
+    var term=document.getElementById("sbTerm"),chips=document.getElementById("chips"),title=document.getElementById("sbTitle");
+    var raw=document.getElementById("url").value.trim()||"https://api.example.com/v1/items";
+    var url=/^https?:\/\//i.test(raw)?raw:"https://"+raw;
+    var n=parseInt(document.getElementById("bs").value,10);
+    var hard=document.getElementById("sc").value==="hard";
+    term.innerHTML="";chips.innerHTML="";title.textContent="sandbox · scanning";this.disabled=true;
+    var s=script(url,n,hard);
+    for(var i=0;i<s.length;i++){
+      if(s[i][0]==="done"){
+        line(term,"ok","[DONE] audit complete · report.md written");
+        chips.innerHTML=s[i][1]==="weak"
+          ?'<span class="tag t-r">Critical 1</span><span class="tag t-r">High 1</span><span class="tag t-a">Medium 1</span><span class="tag t-e">Info 1</span>'
+          :'<span class="tag t-e">Hardened</span><span class="tag t-e">0 critical</span><span class="tag t-c">Low 0</span>';
+      } else {await typeLine(term,s[i][0],s[i][1],8);await sleep(RM?0:380)}
+    }
+    title.textContent="sandbox · complete";this.disabled=false;busy=false;
+  });
+
+  document.querySelectorAll(".cp").forEach(function(b){
+    b.addEventListener("click",function(){
+      var t=b.parentElement.textContent.replace(/^copy/,"").trim();
+      try{navigator.clipboard.writeText(t).then(function(){b.textContent="copied";setTimeout(function(){b.textContent="copy"},1400)})}catch(e){}
+    });
+  });
+})();
+</script>
+</body>
+</html>
