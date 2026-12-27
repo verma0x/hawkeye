@@ -77,4 +77,1154 @@ header{
 .brand svg{width:28px;height:28px;filter:drop-shadow(0 0 8px rgba(0,240,255,.35))}
 .dot{
   width:8px;height:8px;border-radius:50%;background:var(--em);flex-shrink:0;
-  box-shadow:0 0 0 0 rgba(16,185,129,.
+  box-shadow:0 0 0 0 rgba(16,185,129,.65);animation:pulse 2.2s infinite;
+}
+@keyframes pulse{70%{box-shadow:0 0 0 9px rgba(16,185,129,0)}100%{box-shadow:0 0 0 0 rgba(16,185,129,0)}}
+nav.desk{display:flex;gap:24px;margin-left:auto;color:var(--mut);font-size:14px;font-weight:500}
+nav.desk a{position:relative;padding:4px 0;transition:color .2s}
+nav.desk a:hover{color:var(--tx)}
+nav.desk a::after{
+  content:"";position:absolute;left:0;right:0;bottom:-2px;height:1.5px;
+  background:linear-gradient(90deg,var(--cy),var(--vi));
+  transform:scaleX(0);transform-origin:left;transition:transform .25s ease;
+}
+nav.desk a:hover::after{transform:scaleX(1)}
+.nav-actions{display:flex;align-items:center;gap:10px}
+.menu-btn{
+  display:none;align-items:center;justify-content:center;width:40px;height:40px;
+  border-radius:8px;border:1px solid var(--line);background:var(--glass);color:var(--tx);cursor:pointer;
+}
+.mobile-nav{
+  display:none;flex-direction:column;gap:6px;padding:14px 22px 18px;
+  border-top:1px solid var(--line);background:rgba(7,9,15,.96);
+}
+.mobile-nav.open{display:flex}
+.mobile-nav a{padding:10px 12px;border-radius:8px;color:var(--mut);font-size:15px;font-weight:500}
+.mobile-nav a:hover{background:var(--glass-hi);color:var(--tx)}
+
+/* Buttons */
+.btn{
+  display:inline-flex;align-items:center;justify-content:center;gap:8px;
+  padding:11px 18px;border-radius:9px;font:500 14px var(--sans);
+  border:1px solid var(--line);background:var(--glass);color:var(--tx);
+  cursor:pointer;transition:box-shadow .25s,border-color .25s,background .25s,transform .15s;
+}
+.btn:hover{border-color:var(--cy);background:rgba(0,240,255,.06);box-shadow:0 0 20px rgba(0,240,255,.2)}
+.btn:active{transform:translateY(1px)}
+.btn:disabled{opacity:.55;cursor:not-allowed;transform:none}
+.btn.pri{
+  background:linear-gradient(135deg,var(--cy),#38D9FF);
+  color:#021318;border-color:var(--cy);font-weight:600;
+}
+.btn.pri:hover{box-shadow:0 0 28px rgba(0,240,255,.55),0 0 56px rgba(0,240,255,.2)}
+.btn.sm{padding:7px 12px;font-size:12.5px;border-radius:7px}
+.btn.ghost{background:transparent}
+@media(max-width:860px){
+  nav.desk{display:none}
+  .nav-actions{margin-left:auto}
+  .menu-btn{display:inline-flex}
+  .nav-cta{display:none}
+}
+
+/* Hero */
+.hero{padding:76px 0 64px;overflow:hidden}
+.hgrid{display:grid;grid-template-columns:1.05fr 1fr;gap:48px;align-items:center}
+@media(max-width:960px){.hgrid{grid-template-columns:1fr;gap:38px}}
+.badge{
+  display:inline-flex;align-items:center;gap:10px;padding:6px 13px;
+  border:1px solid rgba(0,240,255,.35);border-radius:999px;
+  font:600 11px var(--mono);letter-spacing:.06em;color:var(--cy);
+  background:rgba(0,240,255,.06);margin-bottom:22px;
+}
+h1{font-size:clamp(38px,5.8vw,66px);margin-bottom:20px}
+h1 em{
+  font-style:normal;
+  background:linear-gradient(95deg,var(--cy) 10%,var(--vi) 95%);
+  -webkit-background-clip:text;background-clip:text;color:transparent;
+}
+.sub{color:var(--mut);font-size:17.5px;max-width:54ch;margin:0 0 30px}
+.cta{display:flex;flex-wrap:wrap;gap:12px}
+.stats{
+  display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;
+  margin-top:38px;padding-top:26px;border-top:1px solid var(--line);max-width:480px;
+}
+.stats b{display:block;font:700 26px var(--head);color:var(--tx)}
+.stats span{color:var(--mut);font-size:12.5px}
+
+/* Terminal */
+.term-wrap{position:relative}
+.term-wrap::before{
+  content:"";position:absolute;inset:-24px;z-index:-1;pointer-events:none;
+  background:radial-gradient(circle at 60% 40%,rgba(0,240,255,.14),rgba(168,85,247,.08) 45%,transparent 72%);
+  filter:blur(18px);
+}
+.term{
+  border:1px solid var(--line);border-radius:14px;
+  background:rgba(6,9,16,.92);backdrop-filter:blur(12px);
+  overflow:hidden;box-shadow:0 24px 80px rgba(0,0,0,.55),0 0 0 1px rgba(255,255,255,.03) inset;
+}
+.tbar{
+  display:flex;align-items:center;gap:8px;padding:11px 15px;
+  border-bottom:1px solid var(--line);background:rgba(255,255,255,.02);
+  font:12px var(--mono);color:var(--mut);
+}
+.tdots{display:flex;gap:6px;margin-right:4px}
+.tdots i{width:10px;height:10px;border-radius:50%;display:block}
+.tdots i:nth-child(1){background:#FF5F56}
+.tdots i:nth-child(2){background:#FFBD2E}
+.tdots i:nth-child(3){background:#27C93F}
+.tbar .live{margin-left:auto;display:flex;align-items:center;gap:8px;color:var(--em);font-size:11.5px}
+.tctrl{
+  border:1px solid var(--line);background:var(--glass);color:var(--mut);
+  font:11px var(--mono);padding:3px 8px;border-radius:5px;cursor:pointer;transition:.2s;
+}
+.tctrl:hover{color:var(--cy);border-color:var(--cy)}
+.tbody{
+  font:12.5px/1.7 var(--mono);padding:16px 18px;height:348px;
+  overflow-y:auto;white-space:pre-wrap;word-break:break-word;
+}
+.tbody::-webkit-scrollbar{width:6px}
+.tbody::-webkit-scrollbar-thumb{background:rgba(255,255,255,.14);border-radius:99px}
+.tbody .l{display:block;margin-bottom:2px}
+.d{color:var(--mut)}.th{color:var(--vi)}.ac{color:var(--cy)}.ok{color:var(--em)}.wn{color:var(--amb)}.bd{color:var(--red)}
+.caret::after{content:"▋";color:var(--cy);animation:blink 1s steps(1) infinite}
+@keyframes blink{50%{opacity:0}}
+
+/* Tags */
+.tag{
+  display:inline-flex;align-items:center;gap:5px;
+  font:600 11px var(--mono);padding:3px 9px;border-radius:6px;border:1px solid;
+  letter-spacing:.02em;white-space:nowrap;
+}
+.t-r{color:var(--red);border-color:rgba(255,46,84,.4);background:rgba(255,46,84,.1)}
+.t-a{color:var(--amb);border-color:rgba(255,176,32,.4);background:rgba(255,176,32,.1)}
+.t-e{color:var(--em);border-color:rgba(16,185,129,.4);background:rgba(16,185,129,.1)}
+.t-c{color:var(--cy);border-color:rgba(0,240,255,.4);background:rgba(0,240,255,.1)}
+.t-v{color:var(--vi);border-color:rgba(168,85,247,.4);background:rgba(168,85,247,.1)}
+
+/* Cards & Capabilities */
+.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+@media(max-width:920px){.grid3{grid-template-columns:1fr}}
+.card{
+  position:relative;border:1px solid var(--line);background:var(--glass);
+  backdrop-filter:blur(10px);border-radius:14px;padding:26px;
+  transition:border-color .25s,transform .25s,background .25s;
+}
+.card.hoverable:hover{
+  border-color:rgba(0,240,255,.32);background:var(--glass-hi);transform:translateY(-3px);
+}
+.card-top{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.icon-box{
+  width:40px;height:40px;border-radius:10px;display:grid;place-items:center;
+  border:1px solid var(--line);background:rgba(255,255,255,.03);
+}
+.card h3{font-size:20px;margin:16px 0 8px}
+.card p{margin:0;color:var(--mut);font-size:14.8px}
+.card ul{margin:16px 0 0;padding:0;list-style:none;font:12.5px/1.9 var(--mono);color:var(--mut)}
+.card li::before{content:"› ";color:var(--cy)}
+.cwe-row{display:flex;flex-wrap:wrap;gap:6px;margin-top:14px}
+.cwe{font:11px var(--mono);color:var(--mut);background:rgba(255,255,255,.04);border:1px solid var(--line);padding:2px 7px;border-radius:5px}
+.inspect-btn{
+  margin-top:18px;width:100%;justify-content:space-between;
+  font:12px var(--mono);padding:8px 12px;
+}
+.telemetry-drawer{
+  display:none;margin-top:12px;padding:12px;border-radius:9px;
+  background:rgba(0,0,0,.48);border:1px solid var(--line);
+  font:11.5px/1.6 var(--mono);color:#cfe9f5;overflow-x:auto;
+}
+.telemetry-drawer.open{display:block}
+
+/* Sandbox */
+.sbx{display:grid;grid-template-columns:360px 1fr;gap:20px;align-items:start}
+@media(max-width:960px){.sbx{grid-template-columns:1fr}}
+.presets{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:18px}
+.preset{
+  font:500 12px var(--mono);padding:6px 10px;border-radius:7px;
+  border:1px solid var(--line);background:rgba(255,255,255,.03);color:var(--mut);
+  cursor:pointer;transition:.2s;
+}
+.preset:hover,.preset.active{color:var(--cy);border-color:rgba(0,240,255,.5);background:rgba(0,240,255,.09)}
+label.field-lbl{display:block;font:500 12.5px var(--sans);color:var(--mut);margin:0 0 6px}
+input[type="text"],select{
+  width:100%;padding:10px 12px;border-radius:8px;border:1px solid var(--line);
+  background:rgba(0,0,0,.42);color:var(--tx);font:13px var(--mono);margin-bottom:14px;
+}
+input[type="text"]:focus,select:focus{outline:2px solid var(--cy);border-color:transparent}
+.mod-checks{display:grid;gap:8px;margin-bottom:16px}
+.chk{
+  display:flex;align-items:center;gap:10px;padding:8px 10px;border-radius:8px;
+  border:1px solid var(--line);background:rgba(0,0,0,.25);cursor:pointer;font-size:13px;
+}
+.chk input{accent-color:var(--cy);width:15px;height:15px;margin:0;cursor:pointer}
+.chk span{color:var(--tx);font-weight:500}
+.chk small{margin-left:auto;font:11px var(--mono);color:var(--mut)}
+.cli-box{
+  margin-top:14px;padding:10px 12px;border-radius:8px;
+  background:rgba(0,0,0,.48);border:1px solid var(--line);
+  display:flex;align-items:center;gap:8px;justify-content:space-between;
+}
+.cli-box code{font:11.5px/1.5 var(--mono);color:var(--cy);overflow-x:auto;white-space:nowrap}
+.prog-track{height:3px;background:rgba(255,255,255,.06);width:100%;overflow:hidden}
+.prog-fill{height:100%;width:0%;background:linear-gradient(90deg,var(--cy),var(--vi));transition:width .35s ease}
+.sb-metrics{
+  display:grid;grid-template-columns:repeat(4,1fr);border-bottom:1px solid var(--line);
+  background:rgba(255,255,255,.018);
+}
+@media(max-width:560px){.sb-metrics{grid-template-columns:repeat(2,1fr)}}
+.metric{padding:11px 14px;border-right:1px solid var(--line)}
+.metric:last-child{border-right:0}
+.metric small{display:block;font:11px var(--mono);color:var(--mut);text-transform:uppercase}
+.metric strong{font:700 17px var(--head);color:var(--tx)}
+.sb-tabs{display:flex;align-items:center;gap:6px;margin-left:auto}
+.sb-tab{
+  font:11.5px var(--mono);padding:4px 9px;border-radius:6px;border:1px solid transparent;
+  background:transparent;color:var(--mut);cursor:pointer;
+}
+.sb-tab.active{color:var(--cy);border-color:rgba(0,240,255,.35);background:rgba(0,240,255,.08)}
+.sb-findings{
+  display:none;padding:16px;height:348px;overflow-y:auto;
+}
+.sb-findings.active{display:block}
+.sb-find-item{
+  padding:13px 14px;border-radius:10px;border:1px solid var(--line);
+  background:rgba(255,255,255,.025);margin-bottom:10px;
+}
+.sb-find-item h4{font:600 14.5px var(--head);margin:8px 0 4px}
+.sb-find-item p{margin:0;font-size:13px;color:var(--mut)}
+.sb-find-item .fix{margin-top:8px;font:11.5px/1.5 var(--mono);color:#9ff7d4}
+.chips{
+  display:flex;flex-wrap:wrap;gap:8px;padding:12px 16px;
+  border-top:1px solid var(--line);min-height:54px;align-items:center;
+}
+.chips-actions{margin-left:auto;display:flex;gap:8px;flex-wrap:wrap}
+
+/* Pipeline Steps */
+.steps{display:grid;grid-template-columns:repeat(4,1fr);gap:18px}
+@media(max-width:900px){.steps{grid-template-columns:1fr 1fr}}
+@media(max-width:560px){.steps{grid-template-columns:1fr}}
+.step{
+  border:1px solid var(--line);border-top:2px solid var(--cy);border-radius:12px;
+  padding:20px;background:var(--glass);
+}
+.step:nth-child(2){border-top-color:var(--vi)}
+.step:nth-child(3){border-top-color:var(--amb)}
+.step:nth-child(4){border-top-color:var(--em)}
+.step-num{font:600 11px var(--mono);color:var(--mut);margin-bottom:10px;display:block}
+.step h3{font-size:19px;margin-bottom:8px}
+.step p{margin:0;color:var(--mut);font-size:14.2px}
+
+/* Sample Report */
+.rep{border:1px solid var(--line);border-radius:14px;background:var(--bg2);overflow:hidden}
+.rhead{
+  padding:22px 26px;border-bottom:1px solid var(--line);
+  display:flex;flex-wrap:wrap;gap:16px;justify-content:space-between;align-items:center;
+}
+.rgrade{
+  width:46px;height:46px;border-radius:11px;display:grid;place-items:center;
+  font:700 22px var(--head);color:var(--red);
+  border:1px solid rgba(255,46,84,.45);background:rgba(255,46,84,.1);
+}
+.rhead-left{display:flex;align-items:center;gap:14px}
+.rhead .mono{font-size:12.5px;color:var(--mut)}
+.rtoolbar{
+  padding:12px 26px;border-bottom:1px solid var(--line);background:rgba(255,255,255,.018);
+  display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:space-between;
+}
+.filters{display:flex;flex-wrap:wrap;gap:6px}
+.fbtn{
+  font:600 11.5px var(--mono);padding:5px 11px;border-radius:999px;
+  border:1px solid var(--line);background:transparent;color:var(--mut);cursor:pointer;transition:.2s;
+}
+.fbtn:hover,.fbtn.active{color:var(--cy);border-color:rgba(0,240,255,.45);background:rgba(0,240,255,.09)}
+.find{padding:22px 26px;border-bottom:1px solid var(--line)}
+.find:last-child{border:0}
+.find.hidden{display:none}
+.find-top{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.find h3{font-size:18px;margin:10px 0 6px}
+.find p{margin:0 0 14px;color:var(--mut);font-size:14.5px}
+.code-box{border:1px solid var(--line);border-radius:10px;overflow:hidden;background:rgba(0,0,0,.48)}
+.code-bar{
+  display:flex;align-items:center;justify-content:space-between;gap:8px;
+  padding:7px 12px;border-bottom:1px solid var(--line);background:rgba(255,255,255,.025);
+}
+.code-tabs{display:flex;gap:6px}
+.ctab{
+  font:600 11px var(--mono);padding:4px 9px;border-radius:5px;border:1px solid transparent;
+  background:transparent;color:var(--mut);cursor:pointer;
+}
+.ctab.active{color:var(--cy);border-color:rgba(0,240,255,.35);background:rgba(0,240,255,.08)}
+.cp{
+  font:11px var(--mono);padding:4px 10px;border-radius:5px;
+  border:1px solid var(--line);background:var(--glass);color:var(--mut);cursor:pointer;
+}
+.cp:hover{color:var(--cy);border-color:var(--cy)}
+pre{
+  margin:0;padding:14px 16px;font:12.2px/1.7 var(--mono);overflow-x:auto;color:#d6f1ff;
+}
+pre.fix-code{display:none;color:#b8f7dc}
+
+/* Ethical Banner & Footer */
+.scope{
+  border:1px solid rgba(16,185,129,.28);border-radius:14px;padding:24px 26px;
+  background:linear-gradient(135deg,rgba(16,185,129,.07),rgba(0,240,255,.03));
+  display:flex;flex-wrap:wrap;gap:18px;align-items:center;justify-content:space-between;
+}
+.scope h3{font-size:18px;margin-bottom:4px;color:var(--tx)}
+.scope p{margin:0;color:var(--mut);font-size:14px;max-width:68ch}
+footer{border-top:1px solid var(--line);padding:34px 0;color:var(--mut);font-size:13px}
+footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:14px}
+footer a{color:var(--tx);text-decoration:underline;text-decoration-color:rgba(0,240,255,.4);text-underline-offset:3px}
+footer a:hover{color:var(--cy)}
+
+/* Toast */
+.toast{
+  position:fixed;right:20px;bottom:22px;z-index:50;
+  padding:10px 15px;border-radius:9px;border:1px solid rgba(0,240,255,.4);
+  background:rgba(11,15,25,.95);color:var(--tx);font:12.5px var(--mono);
+  box-shadow:0 12px 32px rgba(0,0,0,.5);
+  opacity:0;transform:translateY(10px);pointer-events:none;transition:.25s;
+}
+.toast.show{opacity:1;transform:translateY(0)}
+
+@media(prefers-reduced-motion:reduce){
+  *{animation:none!important;transition:none!important}
+  html{scroll-behavior:auto}
+}
+</style>
+</head>
+<body>
+<header>
+  <div class="wrap nav">
+    <a class="brand" href="#top" aria-label="HawkEye home">
+      <svg viewBox="0 0 32 32" fill="none" stroke="#00F0FF" stroke-width="2" aria-hidden="true">
+        <circle cx="16" cy="16" r="13"/>
+        <circle cx="16" cy="16" r="7" stroke="#A855F7"/>
+        <path d="M16 3v5M16 24v5M3 16h5M24 16h5"/>
+        <circle cx="16" cy="16" r="2.2" fill="#00F0FF"/>
+      </svg>
+      <span>HawkEye</span>
+      <span class="dot" title="Agent online" aria-hidden="true"></span>
+    </a>
+
+    <nav class="desk" aria-label="Primary navigation">
+      <a href="#capabilities">Capabilities</a>
+      <a href="#demo">Live Sandbox</a>
+      <a href="#how">How It Works</a>
+      <a href="#report">Sample Report</a>
+      <a href="https://github.com/verma0x" target="_blank" rel="noopener">GitHub</a>
+    </nav>
+
+    <div class="nav-actions">
+      <a class="btn pri nav-cta" href="#demo">Launch Sandbox</a>
+      <button class="menu-btn" id="menuBtn" aria-label="Toggle navigation menu" aria-expanded="false">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+      </button>
+    </div>
+  </div>
+  <nav class="mobile-nav" id="mobileNav" aria-label="Mobile navigation">
+    <a href="#capabilities">Capabilities</a>
+    <a href="#demo">Live Sandbox</a>
+    <a href="#how">How It Works</a>
+    <a href="#report">Sample Report</a>
+    <a href="https://github.com/verma0x" target="_blank" rel="noopener">GitHub</a>
+  </nav>
+</header>
+
+<main id="top">
+<section class="hero">
+  <div class="wrap hgrid">
+    <div>
+      <div class="badge"><span class="dot"></span>AUTONOMOUS AI RED-TEAMING • OWASP API SECURITY</div>
+      <h1>Audit every REST API <em>without the noise.</em></h1>
+      <p class="sub">HawkEye reasons like an application security engineer. It verifies rate limits under concurrent burst load, checks proxy-header trust boundaries, and flags weak HTTP security headers—shipping every finding with raw telemetry and remediation snippets.</p>
+      <div class="cta">
+        <a class="btn pri" href="#demo">Run Simulated Scan</a>
+        <a class="btn" href="#capabilities">Inspect Audit Modules</a>
+      </div>
+      <div class="stats">
+        <div><b class="mono">3</b><span>OWASP-mapped modules</span></div>
+        <div><b class="mono">0</b><span>unverified alerts</span></div>
+        <div><b class="mono">&lt;90s</b><span>typical API audit</span></div>
+      </div>
+    </div>
+
+    <div class="term-wrap">
+      <div class="term" aria-label="Animated HawkEye agent trace">
+        <div class="tbar">
+          <span class="tdots" aria-hidden="true"><i></i><i></i><i></i></span>
+          <span>hawkeye · agent trace</span>
+          <span class="live"><span class="dot"></span>ONLINE</span>
+          <button class="tctrl" id="heroToggle" type="button">Pause</button>
+        </div>
+        <div class="tbody caret" id="heroTerm"></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="capabilities">
+  <div class="wrap">
+    <span class="eyebrow">OWASP API Security Top 10:2023</span>
+    <h2>Three focused audit modules, one autonomous agent</h2>
+    <p class="lead">Each module targets a high-impact API misconfiguration class. HawkEye only logs a finding when live HTTP observations confirm the gap.</p>
+
+    <div class="grid3">
+      <article class="card hoverable">
+        <div class="card-top">
+          <span class="tag t-r">API4:2023</span>
+          <span class="icon-box" aria-hidden="true">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#FF2E54" stroke-width="2"><path d="M13 2L3 14h9l-1 8 10-12h-9l1-8z"/></svg>
+          </span>
+        </div>
+        <h3>Unrestricted Resource Consumption</h3>
+        <p>Measures throttling thresholds under controlled concurrent bursts, tracks 2xx vs 429 ratios, and validates Retry-After header accuracy.</p>
+        <ul>
+          <li>burst_probe concurrency waves</li>
+          <li>HTTP 429 adherence check</li>
+          <li>Retry-After syntax &amp; timing</li>
+        </ul>
+        <div class="cwe-row"><span class="cwe">CWE-770</span><span class="cwe">CWE-400</span><span class="cwe">CWE-799</span></div>
+        <button class="btn sm inspect-btn" type="button" data-drawer="dr1">Inspect Sample Telemetry <span>+</span></button>
+        <div class="telemetry-drawer" id="dr1">GET /v1/users [burst=60, conc=15]
+→ 60 × 200 OK · 0 × 429 Too Many Requests
+→ Retry-After: [absent]
+Status: CRITICAL (No throttling enforced)</div>
+      </article>
+
+      <article class="card hoverable">
+        <div class="card-top">
+          <span class="tag t-v">API8:2023 · Proxy Trust</span>
+          <span class="icon-box" aria-hidden="true">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#A855F7" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="M9 12l2 2 4-4"/></svg>
+          </span>
+        </div>
+        <h3>Client-Supplied Header Spoofing</h3>
+        <p>Tests whether upstream proxies or API middleware blindly trust forged client IP headers to bypass rate-limit buckets or IP allowlists.</p>
+        <ul>
+          <li>X-Forwarded-For &amp; X-Real-IP</li>
+          <li>Client-IP &amp; CF-Connecting-IP</li>
+          <li>Status &amp; body diff analysis</li>
+        </ul>
+        <div class="cwe-row"><span class="cwe">CWE-16</span><span class="cwe">CWE-444</span></div>
+        <button class="btn sm inspect-btn" type="button" data-drawer="dr2">Inspect Sample Telemetry <span>+</span></button>
+        <div class="telemetry-drawer" id="dr2">Baseline: GET /v1/users → 401 Unauthorized
+Probe:    X-Forwarded-For: 127.0.0.1 → 200 OK
+Fix:      Configure trusted proxy hops only</div>
+      </article>
+
+      <article class="card hoverable">
+        <div class="card-top">
+          <span class="tag t-a">API8:2023 · Misconfig</span>
+          <span class="icon-box" aria-hidden="true">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#FFB020" stroke-width="2"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
+          </span>
+        </div>
+        <h3>Security Headers &amp; Info Leakage</h3>
+        <p>Audits missing or weak HTTP defense headers and flags server fingerprinting banners that expose framework or proxy versions.</p>
+        <ul>
+          <li>HSTS, CSP, nosniff &amp; X-Frame</li>
+          <li>Server &amp; X-Powered-By leaks</li>
+          <li>Cache-Control policy check</li>
+        </ul>
+        <div class="cwe-row"><span class="cwe">CWE-16</span><span class="cwe">CWE-209</span><span class="cwe">CWE-319</span></div>
+        <button class="btn sm inspect-btn" type="button" data-drawer="dr3">Inspect Sample Telemetry <span>+</span></button>
+        <div class="telemetry-drawer" id="dr3">Missing: Strict-Transport-Security, CSP, X-Content-Type-Options
+Leaked:  Server: nginx/1.18.0
+         X-Powered-By: Express</div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section id="demo">
+  <div class="wrap">
+    <span class="eyebrow">Interactive Frontend Simulation</span>
+    <h2>Audit sandbox</h2>
+    <p class="lead">Configure a target profile and watch HawkEye step through an audit. This browser sandbox runs a local simulation and sends zero external network traffic.</p>
+
+    <div class="sbx">
+      <div class="card">
+        <label class="field-lbl">Quick Presets</label>
+        <div class="presets" role="group" aria-label="Target presets">
+          <button class="preset active" type="button" data-url="https://api.fintech-demo.io/v1/ledger" data-prof="weak" data-bs="60">Vulnerable</button>
+          <button class="preset" type="button" data-url="https://api.saas-demo.io/v2/projects" data-prof="partial" data-bs="60">Partial</button>
+          <button class="preset" type="button" data-url="https://api.secure-prod.io/v1/health" data-prof="hard" data-bs="120">Hardened</button>
+        </div>
+
+        <label class="field-lbl" for="url">Target Endpoint URL</label>
+        <input type="text" id="url" value="https://api.fintech-demo.io/v1/ledger" spellcheck="false" autocomplete="off">
+
+        <label class="field-lbl" for="bs">Burst Size (Concurrent Wave)</label>
+        <select id="bs">
+          <option value="30">30 requests</option>
+          <option value="60" selected>60 requests</option>
+          <option value="120">120 requests</option>
+        </select>
+
+        <label class="field-lbl" for="sc">Simulated Target Profile</label>
+        <select id="sc">
+          <option value="weak" selected>Weakly configured API</option>
+          <option value="partial">Partially hardened API</option>
+          <option value="hard">Hardened production API</option>
+        </select>
+
+        <label class="field-lbl">Active Audit Modules</label>
+        <div class="mod-checks">
+          <label class="chk"><input type="checkbox" id="mRate" checked><span>Rate Limit &amp; 429</span><small>API4</small></label>
+          <label class="chk"><input type="checkbox" id="mSpoof" checked><span>Header Spoofing</span><small>API8</small></label>
+          <label class="chk"><input type="checkbox" id="mHead" checked><span>Security Headers</span><small>API8</small></label>
+        </div>
+
+        <button class="btn pri" id="run" type="button" style="width:100%">Run Simulated Scan</button>
+
+        <div class="cli-box" title="Equivalent CLI command">
+          <code id="cliPreview">hawkeye audit https://api.fintech-demo.io/v1/ledger --burst-size 60</code>
+          <button class="cp" id="copyCli" type="button">copy</button>
+        </div>
+      </div>
+
+      <div class="term">
+        <div class="tbar">
+          <span class="tdots" aria-hidden="true"><i></i><i></i><i></i></span>
+          <span id="sbTitle">sandbox · idle</span>
+          <div class="sb-tabs" role="tablist">
+            <button class="sb-tab active" type="button" data-sbtab="log" role="tab" aria-selected="true">Terminal</button>
+            <button class="sb-tab" type="button" data-sbtab="findings" role="tab" aria-selected="false">Findings</button>
+          </div>
+        </div>
+        <div class="prog-track"><div class="prog-fill" id="progFill"></div></div>
+        <div class="sb-metrics">
+          <div class="metric"><small>2xx OK</small><strong class="mono" id="m2xx">—</strong></div>
+          <div class="metric"><small>429 Throttled</small><strong class="mono" id="m429">—</strong></div>
+          <div class="metric"><small>Avg Latency</small><strong class="mono" id="mLat">—</strong></div>
+          <div class="metric"><small>Grade</small><strong class="mono" id="mGrade">—</strong></div>
+        </div>
+
+        <div class="tbody" id="sbTerm" aria-live="polite">
+          <span class="d">Select a preset or customize modules, then press “Run Simulated Scan”.</span>
+        </div>
+        <div class="sb-findings" id="sbFindings">
+          <p class="d mono" style="font-size:12.5px">Run a scan to populate structured findings and remediation steps.</p>
+        </div>
+
+        <div class="chips" id="chips">
+          <span class="d mono" style="font-size:12px">Awaiting run…</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="how">
+  <div class="wrap">
+    <span class="eyebrow">Autonomous Pipeline</span>
+    <h2>How HawkEye works</h2>
+    <p class="lead">A transparent ReAct reasoning loop over deterministic HTTP probes—no black-box hallucinations, only reproducible evidence.</p>
+    <div class="steps">
+      <div class="step"><span class="step-num">STEP 01</span><h3>Thought</h3><p>Profiles the baseline endpoint and forms targeted hypotheses—such as missing rate limits or trusted proxy headers.</p></div>
+      <div class="step"><span class="step-num">STEP 02</span><h3>Action</h3><p>Executes bounded probes (`http_probe`, `burst_probe`, `header_fuzz_probe`) within authorized request caps.</p></div>
+      <div class="step"><span class="step-num">STEP 03</span><h3>Observation</h3><p>Parses exact status distributions, latency shifts, and raw response headers to confirm or discard each hypothesis.</p></div>
+      <div class="step"><span class="step-num">STEP 04</span><h3>Report</h3><p>Compiles verified findings ranked Critical to Info with cURL reproductions and copy-ready server fixes.</p></div>
+    </div>
+  </div>
+</section>
+
+<section id="report">
+  <div class="wrap">
+    <span class="eyebrow">Audit Deliverable</span>
+    <h2>Sample security report</h2>
+    <p class="lead">Every audit concludes with a structured scorecard, filterable findings, reproduction commands, and defensive patches.</p>
+
+    <div class="rep">
+      <div class="rhead">
+        <div class="rhead-left">
+          <div class="rgrade" aria-label="Security grade D">D</div>
+          <div>
+            <b style="font:700 18px var(--head)">HawkEye API Security Audit</b>
+            <div class="mono">target: https://api.acme.io/v1/users · OWASP API Top 10:2023</div>
+          </div>
+        </div>
+        <div style="display:flex;gap:8px;flex-wrap:wrap">
+          <button class="btn sm" id="exportRepMd" type="button">Download .md</button>
+          <button class="btn sm" id="copyRepJson" type="button">Copy JSON</button>
+        </div>
+      </div>
+
+      <div class="rtoolbar">
+        <div class="filters" role="group" aria-label="Filter findings by severity">
+          <button class="fbtn active" type="button" data-filter="all">All (4)</button>
+          <button class="fbtn" type="button" data-filter="critical">Critical (1)</button>
+          <button class="fbtn" type="button" data-filter="high">High (1)</button>
+          <button class="fbtn" type="button" data-filter="medium">Medium (1)</button>
+          <button class="fbtn" type="button" data-filter="info">Info (1)</button>
+        </div>
+        <span class="mono" style="font-size:12px;color:var(--mut)">Toggle Repro / Fix inside each card</span>
+      </div>
+
+      <div class="find" data-sev="critical">
+        <div class="find-top"><span class="tag t-r">Critical</span><span class="tag t-c">API4:2023</span></div>
+        <h3>No rate limiting on authenticated endpoint</h3>
+        <p>60 concurrent requests returned 60 × 200 OK with zero 429 responses and no Retry-After header, exposing the route to resource exhaustion and credential stuffing.</p>
+        <div class="code-box">
+          <div class="code-bar">
+            <div class="code-tabs">
+              <button class="ctab active" type="button" data-mode="repro">Repro (cURL)</button>
+              <button class="ctab" type="button" data-mode="fix">Fix (Nginx)</button>
+            </div>
+            <button class="cp" type="button">copy</button>
+          </div>
+          <pre class="repro-code">curl -i -X GET \
+  -H "Authorization: Bearer $TOKEN" \
+  "https://api.acme.io/v1/users"   # repeat ×60 in parallel</pre>
+          <pre class="fix-code">limit_req_zone $binary_remote_addr zone=api_limit:10m rate=10r/s;
+
+location /v1/ {
+    limit_req zone=api_limit burst=20 nodelay;
+    limit_req_status 429;
+    add_header Retry-After 30 always;
+}</pre>
+        </div>
+      </div>
+
+      <div class="find" data-sev="high">
+        <div class="find-top"><span class="tag t-r">High</span><span class="tag t-v">API8:2023 · Proxy Trust</span></div>
+        <h3>X-Forwarded-For trusted for access control</h3>
+        <p>Baseline returned HTTP 401 Unauthorized. Supplying a loopback IP in X-Forwarded-For flipped the response to 200 OK because client-supplied proxy headers were trusted directly.</p>
+        <div class="code-box">
+          <div class="code-bar">
+            <div class="code-tabs">
+              <button class="ctab active" type="button" data-mode="repro">Repro (cURL)</button>
+              <button class="ctab" type="button" data-mode="fix">Fix (FastAPI / Uvicorn)</button>
+            </div>
+            <button class="cp" type="button">copy</button>
+          </div>
+          <pre class="repro-code">curl -i -H "X-Forwarded-For: 127.0.0.1" \
+  "https://api.acme.io/v1/users"</pre>
+          <pre class="fix-code"># Only trust forwarded headers from your known reverse proxy IP
+uvicorn main:app --proxy-headers --forwarded-allow-ips="10.0.0.2"
+
+# Never use raw X-Forwarded-For for auth or rate-limit bypass</pre>
+        </div>
+      </div>
+
+      <div class="find" data-sev="medium">
+        <div class="find-top"><span class="tag t-a">Medium</span><span class="tag t-a">API8:2023</span></div>
+        <h3>Missing HSTS, CSP, and X-Content-Type-Options</h3>
+        <p>Strict-Transport-Security, Content-Security-Policy, and X-Content-Type-Options were absent across API responses, reducing defense-in-depth against downgrade and MIME-sniffing issues.</p>
+        <div class="code-box">
+          <div class="code-bar">
+            <div class="code-tabs">
+              <button class="ctab active" type="button" data-mode="repro">Observed</button>
+              <button class="ctab" type="button" data-mode="fix">Fix (Middleware)</button>
+            </div>
+            <button class="cp" type="button">copy</button>
+          </div>
+          <pre class="repro-code">Missing: Strict-Transport-Security
+Missing: Content-Security-Policy
+Missing: X-Content-Type-Options</pre>
+          <pre class="fix-code">response.headers["Strict-Transport-Security"] = "max-age=63072000; includeSubDomains"
+response.headers["X-Content-Type-Options"] = "nosniff"
+response.headers["Content-Security-Policy"] = "default-src 'none'; frame-ancestors 'none'"</pre>
+        </div>
+      </div>
+
+      <div class="find" data-sev="info">
+        <div class="find-top"><span class="tag t-e">Info</span><span class="tag t-a">API8:2023</span></div>
+        <h3>Server banner discloses exact version</h3>
+        <p>Exposing exact web server versions assists automated fingerprinting during reconnaissance.</p>
+        <div class="code-box">
+          <div class="code-bar">
+            <div class="code-tabs">
+              <button class="ctab active" type="button" data-mode="repro">Observed</button>
+              <button class="ctab" type="button" data-mode="fix">Fix (Nginx)</button>
+            </div>
+            <button class="cp" type="button">copy</button>
+          </div>
+          <pre class="repro-code">Server: nginx/1.18.0
+X-Powered-By: Express</pre>
+          <pre class="fix-code"># nginx.conf
+server_tokens off;
+proxy_hide_header X-Powered-By;</pre>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section style="padding-top:0">
+  <div class="wrap">
+    <div class="scope">
+      <div>
+        <h3>Authorized Testing Scope Only</h3>
+        <p>HawkEye is built strictly for educational research, DevSecOps hardening, and security assessments on systems you own or have explicit written permission to audit.</p>
+      </div>
+      <span class="tag t-e">ETHICAL RED-TEAMING</span>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <span>© 2026 HawkEye · Developed by <a href="https://verma0x.github.io/verma0x" target="_blank" rel="noopener">verma0x</a></span>
+    <span class="mono">v1.1.0 · OWASP API4 &amp; API8</span>
+  </div>
+</footer>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script>
+(function(){
+  var RM = window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches;
+  var sleep = function(ms){ return new Promise(function(r){ setTimeout(r, ms); }); };
+  function esc(str){
+    return String(str).replace(/[&<>"']/g, function(m){
+      return ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"})[m];
+    });
+  }
+
+  /* Toast notification */
+  var toastTimer;
+  function showToast(msg){
+    var t = document.getElementById("toast");
+    t.textContent = msg;
+    t.classList.add("show");
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(function(){ t.classList.remove("show"); }, 2200);
+  }
+  function copyText(txt, msg){
+    if(navigator.clipboard && navigator.clipboard.writeText){
+      navigator.clipboard.writeText(txt).then(function(){ showToast(msg || "Copied to clipboard"); }).catch(function(){ showToast("Copy failed"); });
+    } else {
+      showToast("Clipboard unavailable");
+    }
+  }
+  function downloadFile(filename, content, type){
+    var blob = new Blob([content], { type: type || "text/plain" });
+    var a = document.createElement("a");
+    a.href = URL.createObjectURL(blob);
+    a.download = filename;
+    document.body.appendChild(a);
+    a.click();
+    a.remove();
+    setTimeout(function(){ URL.revokeObjectURL(a.href); }, 500);
+    showToast("Downloaded " + filename);
+  }
+
+  /* Mobile menu toggle */
+  var menuBtn = document.getElementById("menuBtn");
+  var mobileNav = document.getElementById("mobileNav");
+  menuBtn.addEventListener("click", function(){
+    var open = mobileNav.classList.toggle("open");
+    menuBtn.setAttribute("aria-expanded", String(open));
+  });
+  mobileNav.querySelectorAll("a").forEach(function(a){
+    a.addEventListener("click", function(){
+      mobileNav.classList.remove("open");
+      menuBtn.setAttribute("aria-expanded", "false");
+    });
+  });
+
+  /* Capability telemetry drawers */
+  document.querySelectorAll(".inspect-btn").forEach(function(btn){
+    btn.addEventListener("click", function(){
+      var drawer = document.getElementById(btn.getAttribute("data-drawer"));
+      var isOpen = drawer.classList.toggle("open");
+      btn.querySelector("span").textContent = isOpen ? "−" : "+";
+    });
+  });
+
+  /* Terminal line helpers */
+  function line(el, cls, txt){
+    var s = document.createElement("span");
+    s.className = "l " + cls;
+    s.textContent = txt;
+    el.appendChild(s);
+    el.scrollTop = el.scrollHeight;
+    return s;
+  }
+  async function typeLine(el, cls, txt, speed, checkPause){
+    var s = line(el, cls, "");
+    if(RM){ s.textContent = txt; return; }
+    for(var i = 0; i < txt.length; i += 2){
+      while(checkPause && checkPause()){ await sleep(120); }
+      s.textContent = txt.slice(0, i + 2);
+      await sleep(speed);
+    }
+    s.textContent = txt;
+  }
+
+  /* Hero Terminal Loop with Pause/Resume */
+  var heroPaused = false;
+  var heroToggle = document.getElementById("heroToggle");
+  heroToggle.addEventListener("click", function(){
+    heroPaused = !heroPaused;
+    heroToggle.textContent = heroPaused ? "Resume" : "Pause";
+  });
+
+  var HERO = [
+    ["d", "$ hawkeye audit https://api.acme.io/v1/users --burst-size 60"],
+    ["th", "[THOUGHT] Capture baseline response and headers before active probes."],
+    ["ac", "[ACTION] http_probe GET /v1/users"],
+    ["ok", "[OBS] 200 OK · 42.7 ms · Server: nginx/1.18.0"],
+    ["ac", "[ACTION] burst_probe count=60 concurrency=15"],
+    ["bd", "[OBS] 60 × 2xx · 0 × 429 · no throttling observed"],
+    ["ac", "[ACTION] header_fuzz_probe X-Forwarded-For, X-Real-IP"],
+    ["wn", "[OBS] baseline 401 → X-Forwarded-For: 127.0.0.1 gives 200"],
+    ["bd", "[FINDING] Critical · API4:2023 No rate limiting"],
+    ["bd", "[FINDING] High · API8:2023 IP-header trust bypass"],
+    ["ok", "[DONE] Grade D · 2 priority findings · report.md written"]
+  ];
+
+  async function heroLoop(){
+    var el = document.getElementById("heroTerm");
+    while(true){
+      el.innerHTML = "";
+      for(var i = 0; i < HERO.length; i++){
+        await typeLine(el, HERO[i][0], HERO[i][1], 14, function(){ return heroPaused; });
+        await sleep(RM ? 0 : 400);
+      }
+      if(RM) return;
+      for(var w = 0; w < 26; w++){
+        while(heroPaused){ await sleep(120); }
+        await sleep(120);
+      }
+    }
+  }
+  heroLoop();
+
+  /* Dynamic CLI Preview & Presets */
+  var urlIn = document.getElementById("url");
+  var bsIn = document.getElementById("bs");
+  var scIn = document.getElementById("sc");
+  var mRate = document.getElementById("mRate");
+  var mSpoof = document.getElementById("mSpoof");
+  var mHead = document.getElementById("mHead");
+  var cliPreview = document.getElementById("cliPreview");
+
+  function getNormalizedUrl(){
+    var raw = urlIn.value.trim() || "https://api.example.com/v1/items";
+    return /^https?:\/\//i.test(raw) ? raw : "https://" + raw;
+  }
+  function updateCli(){
+    var mods = [];
+    if(mRate.checked) mods.push("rate");
+    if(mSpoof.checked) mods.push("spoof");
+    if(mHead.checked) mods.push("headers");
+    var flag = mods.length === 3 ? "" : " --modules " + (mods.join(",") || "baseline");
+    cliPreview.textContent = "hawkeye audit " + getNormalizedUrl() + " --burst-size " + bsIn.value + flag;
+  }
+  [urlIn, bsIn, scIn, mRate, mSpoof, mHead].forEach(function(el){
+    el.addEventListener("input", updateCli);
+    el.addEventListener("change", updateCli);
+  });
+  updateCli();
+
+  document.getElementById("copyCli").addEventListener("click", function(){
+    copyText(cliPreview.textContent, "CLI command copied");
+  });
+
+  document.querySelectorAll(".preset").forEach(function(btn){
+    btn.addEventListener("click", function(){
+      document.querySelectorAll(".preset").forEach(function(b){ b.classList.remove("active"); });
+      btn.classList.add("active");
+      urlIn.value = btn.getAttribute("data-url");
+      scIn.value = btn.getAttribute("data-prof");
+      bsIn.value = btn.getAttribute("data-bs");
+      updateCli();
+    });
+  });
+
+  /* Sandbox Tabs */
+  var sbTerm = document.getElementById("sbTerm");
+  var sbFindings = document.getElementById("sbFindings");
+  document.querySelectorAll(".sb-tab").forEach(function(tab){
+    tab.addEventListener("click", function(){
+      document.querySelectorAll(".sb-tab").forEach(function(t){
+        t.classList.remove("active");
+        t.setAttribute("aria-selected", "false");
+      });
+      tab.classList.add("active");
+      tab.setAttribute("aria-selected", "true");
+      var mode = tab.getAttribute("data-sbtab");
+      if(mode === "findings"){
+        sbTerm.style.display = "none";
+        sbFindings.classList.add("active");
+      } else {
+        sbTerm.style.display = "block";
+        sbFindings.classList.remove("active");
+      }
+    });
+  });
+
+  /* Sandbox Scan Engine (Simulated) */
+  var busy = false;
+  var lastScanResult = null;
+
+  function buildSimulation(url, n, prof, mods){
+    var steps = [
+      ["d", cliPreview.textContent],
+      ["th", "[THOUGHT] Capture baseline response and fingerprint headers."],
+      ["ac", "[ACTION] http_probe GET " + url]
+    ];
+    var findings = [];
+    var c2xx = 1, c429 = 0, lat = "44 ms", grade = "A";
+
+    if(prof === "weak"){
+      steps.push(["ok", "[OBS] 200 OK · 38.2 ms · X-Powered-By: Express"]);
+      lat = "41 ms";
+      if(mods.headers){
+        steps.push(["ac", "[ACTION] analyze_security_headers"]);
+        steps.push(["wn", "[OBS] missing: Strict-Transport-Security, CSP, X-Content-Type-Options"]);
+        findings.push({
+          sev: "Medium", tag: "t-a", owasp: "API8:2023",
+          title: "Missing HTTP security headers & Express banner leak",
+          detail: "HSTS, CSP, and nosniff were absent while X-Powered-By disclosed the backend framework.",
+          fix: "Disable X-Powered-By and attach HSTS, CSP, and X-Content-Type-Options globally."
+        });
+      }
+      if(mods.rate){
+        c2xx = n; c429 = 0;
+        steps.push(["ac", "[ACTION] burst_probe count=" + n + " concurrency=15"]);
+        steps.push(["bd", "[OBS] " + n + " × 2xx · 0 × 429 · avg 41 ms (no throttling)"]);
+        findings.push({
+          sev: "Critical", tag: "t-r", owasp: "API4:2023",
+          title: "Unrestricted resource consumption under burst load",
+          detail: n + " concurrent requests succeeded with zero 429 responses or Retry-After headers.",
+          fix: "Enforce gateway rate limits and return HTTP 429 with a numeric Retry-After header."
+        });
+      }
+      if(mods.spoof){
+        steps.push(["ac", "[ACTION] header_fuzz_probe X-Forwarded-For, X-Real-IP, CF-Connecting-IP"]);
+        steps.push(["bd", "[OBS] X-Real-IP: 10.0.0.1 → 200 OK (baseline 403)"]);
+        findings.push({
+          sev: "High", tag: "t-r", owasp: "API8:2023",
+          title: "Client-supplied IP header trusted for access control",
+          detail: "Injecting X-Real-IP bypassed access checks and reset rate-limit tracking.",
+          fix: "Strip untrusted client IP headers at the edge proxy and configure explicit trusted hops."
+        });
+      }
+      grade = findings.length >= 2 ? "D" : (findings.length === 1 ? "C" : "A");
+    } else if(prof === "partial"){
+      steps.push(["ok", "[OBS] 200 OK · 46.5 ms · Server: cloudflare"]);
+      lat = "48 ms";
+      if(mods.headers){
+        steps.push(["ac", "[ACTION] analyze_security_headers"]);
+        steps.push(["wn", "[OBS] HSTS & nosniff present · CSP missing"]);
+        findings.push({
+          sev: "Low", tag: "t-c", owasp: "API8:2023",
+          title: "Missing Content-Security-Policy header",
+          detail: "Core transport headers are set, but CSP is missing on JSON responses.",
+          fix: "Add Content-Security-Policy: default-src 'none'; frame-ancestors 'none'."
+        });
+      }
+      if(mods.rate){
+        var throttled = Math.max(10, n - 25);
+        c2xx = n - throttled; c429 = throttled;
+        steps.push(["ac", "[ACTION] burst_probe count=" + n + " concurrency=15"]);
+        steps.push(["wn", "[OBS] " + c2xx + " × 2xx · " + c429 + " × 429 · Retry-After header absent"]);
+        findings.push({
+          sev: "Medium", tag: "t-a", owasp: "API4:2023",
+          title: "HTTP 429 responses omit Retry-After header",
+          detail: "Throttling triggered properly, but clients receive no backoff timing header.",
+          fix: "Include Retry-After in all 429 responses so compliant clients back off cleanly."
+        });
+      }
+      if(mods.spoof){
+        steps.push(["ac", "[ACTION] header_fuzz_probe X-Forwarded-For, Client-IP"]);
+        steps.push(["ok", "[OBS] 6 variants tested · proxy headers ignored"]);
+      }
+      grade = findings.length ? "B" : "A";
+    } else {
+      steps.push(["ok", "[OBS] 200 OK · 51.0 ms · no version banners"]);
+      lat = "51 ms";
+      if(mods.headers){
+        steps.push(["ac", "[ACTION] analyze_security_headers"]);
+        steps.push(["ok", "[OBS] HSTS, CSP, nosniff, X-Frame-Options, Referrer-Policy verified"]);
+      }
+      if(mods.rate){
+        var th = Math.max(10, n - 20);
+        c2xx = n - th; c429 = th;
+        steps.push(["ac", "[ACTION] burst_probe count=" + n + " concurrency=15"]);
+        steps.push(["ok", "[OBS] " + c2xx + " × 2xx · " + c429 + " × 429 · Retry-After: 30 on all"]);
+      }
+      if(mods.spoof){
+        steps.push(["ac", "[ACTION] header_fuzz_probe X-Forwarded-For, X-Real-IP, CF-Connecting-IP"]);
+        steps.push(["ok", "[OBS] 8 variants tested · zero status or bucket bypass"]);
+      }
+      grade = "A";
+    }
+
+    steps.push(["ok", "[DONE] Audit complete · Grade " + grade + " · " + findings.length + " finding(s)"]);
+    return { steps: steps, findings: findings, metrics: { c2xx: c2xx, c429: c429, lat: lat, grade: grade }, url: url, profile: prof };
+  }
+
+  function renderScanFindings(res){
+    if(!res.findings.length){
+      sbFindings.innerHTML = '<div class="sb-find-item"><span class="tag t-e">Hardened · Grade A</span><h4>No vulnerabilities detected across enabled modules</h4><p>Rate limiting, Retry-After semantics, proxy-header trust, and HTTP security headers passed all simulated checks.</p></div>';
+      return;
+    }
+    sbFindings.innerHTML = res.findings.map(function(f){
+      return '<div class="sb-find-item">' +
+        '<div class="find-top"><span class="tag ' + f.tag + '">' + esc(f.sev) + '</span><span class="tag t-c">' + esc(f.owasp) + '</span></div>' +
+        '<h4>' + esc(f.title) + '</h4>' +
+        '<p>' + esc(f.detail) + '</p>' +
+        '<div class="fix">Fix: ' + esc(f.fix) + '</div>' +
+      '</div>';
+    }).join("");
+  }
+
+  function buildMarkdownReport(res){
+    var lines = [
+      "# HawkEye API Security Audit Report",
+      "",
+      "- **Target:** " + res.url,
+      "- **Overall Grade:** " + res.metrics.grade,
+      "- **2xx / 429 Split:** " + res.metrics.c2xx + " × 2xx / " + res.metrics.c429 + " × 429",
+      "- **Average Latency:** " + res.metrics.lat,
+      "",
+      "## Findings",
+      ""
+    ];
+    if(!res.findings.length){
+      lines.push("No issues detected across enabled OWASP API4:2023 and API8:2023 modules.");
+    } else {
+      res.findings.forEach(function(f, idx){
+        lines.push("### " + (idx + 1) + ". [" + f.sev.toUpperCase() + "] " + f.title + " (" + f.owasp + ")");
+        lines.push(f.detail);
+        lines.push("- **Remediation:** " + f.fix);
+        lines.push("");
+      });
+    }
+    return lines.join("\n");
+  }
+
+  document.getElementById("run").addEventListener("click", async function(){
+    if(busy) return;
+    var mods = { rate: mRate.checked, spoof: mSpoof.checked, headers: mHead.checked };
+    if(!mods.rate && !mods.spoof && !mods.headers){
+      showToast("Enable at least one audit module");
+      return;
+    }
+    busy = true;
+    var runBtn = this;
+    var chips = document.getElementById("chips");
+    var title = document.getElementById("sbTitle");
+    var prog = document.getElementById("progFill");
+
+    // Switch back to Terminal tab during live stream
+    document.querySelector('.sb-tab[data-sbtab="log"]').click();
+
+    var url = getNormalizedUrl();
+    var n = parseInt(bsIn.value, 10);
+    var prof = scIn.value;
+    var sim = buildSimulation(url, n, prof, mods);
+
+    sbTerm.innerHTML = "";
+    chips.innerHTML = '<span class="d mono" style="font-size:12px">Running probes…</span>';
+    title.textContent = "sandbox · scanning";
+    prog.style.width = "6%";
+    document.getElementById("m2xx").textContent = "…";
+    document.getElementById("m429").textContent = "…";
+    document.getElementById("mLat").textContent = "…";
+    document.getElementById("mGrade").textContent = "…";
+    runBtn.disabled = true;
+
+    for(var i = 0; i < sim.steps.length; i++){
+      await typeLine(sbTerm, sim.steps[i][0], sim.steps[i][1], 8);
+      prog.style.width = Math.round(((i + 1) / sim.steps.length) * 100) + "%";
+      await sleep(RM ? 0 : 280);
+    }
+
+    lastScanResult = sim;
+    document.getElementById("m2xx").textContent = sim.metrics.c2xx;
+    document.getElementById("m429").textContent = sim.metrics.c429;
+    document.getElementById("mLat").textContent = sim.metrics.lat;
+    var gEl = document.getElementById("mGrade");
+    gEl.textContent = sim.metrics.grade;
+    gEl.style.color = sim.metrics.grade === "A" ? "var(--em)" : (sim.metrics.grade === "B" ? "var(--amb)" : "var(--red)");
+
+    renderScanFindings(sim);
+
+    var summaryTags = sim.findings.length
+      ? sim.findings.map(function(f){ return '<span class="tag ' + f.tag + '">' + esc(f.sev) + '</span>'; }).join("")
+      : '<span class="tag t-e">Hardened · 0 findings</span>';
+
+    chips.innerHTML = summaryTags +
+      '<div class="chips-actions">' +
+        '<button class="btn sm" type="button" id="sbExpMd">Export .md</button>' +
+        '<button class="btn sm" type="button" id="sbExpJson">Copy JSON</button>' +
+      '</div>';
+
+    document.getElementById("sbExpMd").addEventListener("click", function(){
+      downloadFile("hawkeye-sandbox-report.md", buildMarkdownReport(lastScanResult), "text/markdown");
+    });
+    document.getElementById("sbExpJson").addEventListener("click", function(){
+      copyText(JSON.stringify({ target: lastScanResult.url, metrics: lastScanResult.metrics, findings: lastScanResult.findings }, null, 2), "Sandbox JSON copied");
+    });
+
+    title.textContent = "sandbox · complete";
+    runBtn.disabled = false;
+    busy = false;
+  });
+
+  /* Sample Report Filtering */
+  document.querySelectorAll(".fbtn").forEach(function(btn){
+    btn.addEventListener("click", function(){
+      document.querySelectorAll(".fbtn").forEach(function(b){ b.classList.remove("active"); });
+      btn.classList.add("active");
+      var f = btn.getAttribute("data-filter");
+      document.querySelectorAll("#report .find").forEach(function(card){
+        var sev = card.getAttribute("data-sev");
+        card.classList.toggle("hidden", f !== "all" && sev !== f);
+      });
+    });
+  });
+
+  /* Sample Report Repro / Fix Switcher + Copy */
+  document.querySelectorAll(".code-box").forEach(function(box){
+    var repro = box.querySelector(".repro-code");
+    var fix = box.querySelector(".fix-code");
+    var cpBtn = box.querySelector(".cp");
+    box.querySelectorAll(".ctab").forEach(function(tab){
+      tab.addEventListener("click", function(){
+        box.querySelectorAll(".ctab").forEach(function(t){ t.classList.remove("active"); });
+        tab.classList.add("active");
+        var isFix = tab.getAttribute("data-mode") === "fix";
+        repro.style.display = isFix ? "none" : "block";
+        fix.style.display = isFix ? "block" : "none";
+      });
+    });
+    cpBtn.addEventListener("click", function(){
+      var activePre = fix.style.display === "block" ? fix : repro;
+      copyText(activePre.textContent.trim(), "Snippet copied");
+      cpBtn.textContent = "copied";
+      setTimeout(function(){ cpBtn.textContent = "copy"; }, 1400);
+    });
+  });
+
+  /* Static Sample Report Export */
+  var sampleData = {
+    target: "https://api.acme.io/v1/users",
+    owasp_standard: "OWASP API Security Top 10:2023",
+    overall_grade: "D",
+    findings: [
+      { severity: "Critical", owasp: "API4:2023", title: "No rate limiting on authenticated endpoint" },
+      { severity: "High", owasp: "API8:2023", title: "X-Forwarded-For trusted for access control" },
+      { severity: "Medium", owasp: "API8:2023", title: "Missing HSTS, CSP, and X-Content-Type-Options" },
+      { severity: "Info", owasp: "API8:2023", title: "Server banner discloses exact version" }
+    ]
+  };
+  document.getElementById("exportRepMd").addEventListener("click", function(){
+    var md = "# HawkEye API Security Audit\n\n- **Target:** " + sampleData.target + "\n- **Grade:** " + sampleData.overall_grade + "\n\n" +
+      sampleData.findings.map(function(f, i){ return (i + 1) + ". **[" + f.severity + "]** " + f.title + " (" + f.owasp + ")"; }).join("\n");
+    downloadFile("hawkeye-sample-report.md", md, "text/markdown");
+  });
+  document.getElementById("copyRepJson").addEventListener("click", function(){
+    copyText(JSON.stringify(sampleData, null, 2), "Sample report JSON copied");
+  });
+})();
+</script>
+</body>
+</html>
